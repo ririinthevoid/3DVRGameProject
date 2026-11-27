@@ -16,7 +16,7 @@ namespace Deforestation.UI
         #region Fields
         [Header("Controllers")]
         [System.Obsolete]
-		private PlayerInventory _playerInventory => GameController.Instance.PlayerInventory;
+		private PlayerInventory _playerInventory => GameController.Instance?.PlayerInventory;
 		
 		[Header("Pause")]
 		[SerializeField] private GameObject _pauseUI;
@@ -60,7 +60,9 @@ namespace Deforestation.UI
         [System.Obsolete]
         void Start()
 		{
-            _playerInventory.OnInventoryUpdated += UpdateInventoryUI;
+			if (_playerInventory == null)
+				return;
+
             IsPaused = true;
 
 			_masterVolume.onValueChanged.AddListener(MasterVolumeChanged);
