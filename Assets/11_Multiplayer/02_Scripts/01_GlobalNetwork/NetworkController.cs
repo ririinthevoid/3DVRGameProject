@@ -21,7 +21,7 @@ namespace Deforestation.Network
 
         public override void OnJoinedRoom()
         {
-            //PhotonNetwork.Instantiate("PlayerPrefab", Vector3.zero, Quaternion.identity);
+            PhotonNetwork.Instantiate("PlayerMultiplayer", Vector3.zero, Quaternion.identity);
             _ui.LoadingComplete();
         }
     }
