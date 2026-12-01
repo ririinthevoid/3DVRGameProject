@@ -1,0 +1,35 @@
+
+using Deforestation.Machine;
+using Deforestation.Interaction;
+using Deforestation.Inventory;
+using StarterAssets;
+using UnityEngine;
+using Deforestation.Machine.Weapon;
+namespace Deforestation.Network
+{
+	public class NetworkGameController : GameController
+	{
+		public void InitializePlayer(HealthSystem health, CharacterController player, PlayerInventory inventory, InteractionSystem interaction, Transform playerFollow, ThirdPersonController tpc)
+		{
+			_playerHealth = health;
+			_playerCharacterController = player;
+			_playerInventory = inventory;
+			_interactionSystem = interaction;
+			_playerFollow = playerFollow;
+			_thirdPersonController = tpc;
+
+			_interactionSystem._uiController = _uiGameController;
+
+        }
+
+		public void InitializeMachine(MachineController machine, GameObject machineFollow, HealthSystem machineHealth, WeaponController machineWeapon, MachineMovement machineMovement, Transform exitPos)
+		{
+			_machineController = machine;
+            _machineCamera = machineFollow;
+			_machineHealth = machineHealth;
+			_weaponController = machineWeapon;
+            _machineMovement = machineMovement;
+			_exitPosition = exitPos;
+        }
+	}
+}

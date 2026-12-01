@@ -40,6 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4491867563496447331}
+  - component: {fileID: 2579146978133541471}
   - component: {fileID: 8931072759629761986}
   - component: {fileID: 2932618306359883199}
   - component: {fileID: 3116374648344889027}
@@ -75,6 +76,27 @@ Transform:
   - {fileID: 2611592014187542971}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2579146978133541471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4951548254853771622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 911471277a8c8aa44b4065449fec311a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.NetworkPlayer
+  _health: {fileID: 8931072759629761986}
+  _inventory: {fileID: 2932618306359883199}
+  _interaction: {fileID: 3116374648344889027}
+  _characterController: {fileID: 4161237639424962211}
+  _tpc: {fileID: 9061549775199272667}
+  _inputs: {fileID: 7891197454026449419}
+  _playerInput: {fileID: 1138630614333089674}
+  _3dAvatar: {fileID: 3419900853792105217}
+  _playerFollow: {fileID: 5759248880061337879}
 --- !u!114 &8931072759629761986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -376,5 +398,10 @@ PrefabInstance:
 --- !u!4 &2611592014187542971 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9b25c4c012010364d85389a48cedb1a5, type: 3}
+  m_PrefabInstance: {fileID: 2572826855947656784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3419900853792105217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b25c4c012010364d85389a48cedb1a5, type: 3}
   m_PrefabInstance: {fileID: 2572826855947656784}
   m_PrefabAsset: {fileID: 0}

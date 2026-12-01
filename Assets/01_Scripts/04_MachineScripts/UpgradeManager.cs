@@ -1,3 +1,5 @@
+using Deforestation.Inventory;
+using Deforestation.Network;
 using System;
 using UnityEngine;
 namespace Deforestation.Machine.Weapon
@@ -9,10 +11,12 @@ namespace Deforestation.Machine.Weapon
 		public event Action<int> OnMaxAmmoUpgraded;
 		public event Action<float> OnReloadSpeedUpgraded;
 		public event Action<int> OnHealthRegenUpgraded;
-		#endregion
+        #endregion
 
-		#region Fields
-		[Header("Mineral Ammounts")]
+        #region Fields
+        bool dictionary = false;
+
+        [Header("Mineral Ammounts")]
 		private int _iron;
 		private int _tin;
 		private int _copper;
@@ -42,7 +46,9 @@ namespace Deforestation.Machine.Weapon
 		[System.Obsolete]
 		void Update()
 		{
-			var Dictionary = GameController.Instance.PlayerInventory.InventoryCount;
+			var Dictionary = NetworkGameController.Instance.PlayerInventory.InventoryCount;
+			if (Dictionary != null & !dictionary)
+				Debug.Log("Dictionary Assigned");
 
             _tin = Dictionary.TryGetValue(Inventory.RecolectableType.Tin, out int tin) ? tin : 0;
             _copper = Dictionary.TryGetValue(Inventory.RecolectableType.Copper, out int copper) ? copper : 0;

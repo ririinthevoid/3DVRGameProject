@@ -11,7 +11,7 @@ namespace Deforestation.Interaction
 		#endregion
 
 		#region Fields
-		[SerializeField] UIGameController _uiController;
+		[SerializeField] public UIGameController _uiController;
 		[SerializeField] PlayerInventory _inventory;
         private ThirdPersonController _player;
         [SerializeField] bool _interactableDetected = false;

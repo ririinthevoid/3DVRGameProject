@@ -358,7 +358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2887630498003780199}
-  - component: {fileID: 1563248376518963864}
+  - component: {fileID: 3417129617920580889}
   - component: {fileID: 961210160010512123}
   m_Layer: 0
   m_Name: MultiplayerGameController
@@ -384,7 +384,7 @@ Transform:
   - {fileID: 3162408981119818631}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1563248376518963864
+--- !u!114 &3417129617920580889
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -393,9 +393,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8742070112912987789}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 292dd76d7c71a1f4f9185f12f6537864, type: 3}
+  m_Script: {fileID: 11500000, guid: 169b909c0fe98bb459853dac4c476955, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Deforestation.SceneController
+  m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.NetworkGameController
   Machine: 0
   _playerCharacterController: {fileID: 0}
   _playerHealth: {fileID: 0}

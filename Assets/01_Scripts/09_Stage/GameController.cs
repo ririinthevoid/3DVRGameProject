@@ -26,29 +26,33 @@ namespace Deforestation
 
         #region Fields
         [Header("Player")]
-        [SerializeField] private CharacterController _playerCharacterController;
-        [SerializeField] private HealthSystem _playerHealth;
-        [SerializeField] private GameObject _playerCamera;
-        [SerializeField] private CinemachineInputAxisController _cameraPanAxis;
-        [SerializeField] private PlayerInventory _playerInventory;
-        [SerializeField] private InteractionSystem _interactionSystem;
-        [SerializeField] private ThirdPersonController _thirdPersonController;
+        [SerializeField] protected CharacterController _playerCharacterController;
+        [SerializeField] protected HealthSystem _playerHealth;
+        [SerializeField] protected GameObject _playerCamera;
+        [SerializeField] protected Transform _playerFollow;
+        [SerializeField] protected CinemachineInputAxisController _cameraPanAxis;
+        [SerializeField] protected PlayerInventory _playerInventory;
+        [SerializeField] protected InteractionSystem _interactionSystem;
+        [SerializeField] protected ThirdPersonController _thirdPersonController;
+
 
         [Header("Machine")]
-        [SerializeField] private MachineController _machineController;
-        [SerializeField] private HealthSystem _machineHealth;
-        [SerializeField] private GameObject _machineCamera;
-        [SerializeField] private WeaponController _weaponController;
-        [SerializeField] private Transform _exitPosition;
-        [SerializeField] private UpgradeManager _upgradeManager;
-        [SerializeField] private MachineMovement _machineMovement;
+        [SerializeField] protected MachineController _machineController;
+        [SerializeField] protected HealthSystem _machineHealth;
+        [SerializeField] protected GameObject _machineCamera;
+        [SerializeField] protected WeaponController _weaponController;
+        [SerializeField] protected Transform _exitPosition;
+        [SerializeField] protected UpgradeManager _upgradeManager;
+        [SerializeField] protected MachineMovement _machineMovement;
+
 
         [Header("Terrain")]
-        [SerializeField] private TerrainManager _terrainManager;
-        [SerializeField] private Water _water;
+        [SerializeField] protected TerrainManager _terrainManager;
+        [SerializeField] protected Water _water;
+
 
         [Header("UI")]
-        [SerializeField] private UIGameController _uiGameController;
+        [SerializeField] protected UIGameController _uiGameController;
         #endregion
 
         #region Unity Callbacks
