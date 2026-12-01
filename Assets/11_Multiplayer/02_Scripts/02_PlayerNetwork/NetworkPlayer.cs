@@ -3,6 +3,7 @@ using Deforestation.Inventory;
 using Deforestation.UI;
 using Photon.Pun;
 using StarterAssets;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Deforestation.Network
@@ -19,8 +20,14 @@ namespace Deforestation.Network
         [SerializeField] private PlayerInput _playerInput;
         [SerializeField] private GameObject _3dAvatar;
         [SerializeField] private Transform _playerFollow;
+        private Animator _anim;
 
+        //Unity Callbacks
         private NetworkGameController _gameController;
+        private void Awake()
+        {
+            _anim = _3dAvatar.GetComponent<Animator>();
+        }
 
         [System.Obsolete]
         private void Start()
@@ -29,19 +36,53 @@ namespace Deforestation.Network
             if(photonView.IsMine)
             {
                 _gameController.InitializePlayer(_health, _characterController, _inventory, _interaction, _playerFollow, _tpc);
-                _3dAvatar.SetActive(false);
+                _health.OnHealthChanged += HealthChanged;
+                _health.OnDeath += Death;
             }
             else
             {
-                Destroy(_health);
-                Destroy(_inventory);
-                Destroy(_interaction);
-                Destroy(_characterController);
-                Destroy(_tpc);
-                Destroy(_inputs);
-                Destroy(_playerInput);
-                _3dAvatar.SetActive(true);
+                DisconnecPlayer();
             }
+        }
+
+        private void Update()
+        {
+            if (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)
+            {
+                _anim.SetBool("Run", true);
+            }
+            else
+            {
+                _anim.SetBool("Run", false);
+            }
+
+            if (Input.GetKeyUp(KeyCode.Space))
+            {
+                _anim.SetTrigger("Jump");
+            }
+        }
+
+        //Private
+        private void DisconnecPlayer()
+        {
+            Destroy(_health);
+            Destroy(_inventory);
+            Destroy(_interaction);
+            Destroy(_characterController);
+            Destroy(_tpc);
+            Destroy(_inputs);
+            Destroy(_playerInput);
+        }
+        
+        private void HealthChanged(float amount)
+        {
+            _anim.SetTrigger("Hit");
+        }
+        private void Death()
+        {
+            _anim.SetTrigger("Die");
+            DisconnecPlayer();
+            this.enabled = false;
         }
     }
 }
