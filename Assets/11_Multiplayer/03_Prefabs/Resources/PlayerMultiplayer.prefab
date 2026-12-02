@@ -400,9 +400,6 @@ PrefabInstance:
       addedObject: {fileID: 6578654299845788522}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b25c4c012010364d85389a48cedb1a5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4396768691953871521}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b25c4c012010364d85389a48cedb1a5, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 6291711701743014548}
   m_SourcePrefab: {fileID: 100100000, guid: 9b25c4c012010364d85389a48cedb1a5, type: 3}
 --- !u!4 &2611592014187542971 stripped
@@ -437,18 +434,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4396768691953871521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3419900853792105217}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d4c2d9af8846e34b9e4557dc61ff469, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetworkRemotePlayerAnim
 --- !u!114 &6291711701743014548
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using Photon.Pun;
 using Photon.Realtime;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Deforestation.Network
@@ -8,6 +9,8 @@ namespace Deforestation.Network
     public class NetworkController : MonoBehaviourPunCallbacks
     {
         [SerializeField] private UINetwork _ui;
+        [SerializeField] private List<Transform> _spawnPoints;
+        private bool _waitingForSpawn = false;
 
         void Start()
         {
@@ -21,9 +24,44 @@ namespace Deforestation.Network
 
         public override void OnJoinedRoom()
         {
-            PhotonNetwork.Instantiate("PlayerMultiplayer", new Vector3(2977.20361f, 282.960083f, 2173.00659f), Quaternion.identity);
-            PhotonNetwork.Instantiate("MachineMultiplayer", new Vector3(2877.20361f, 282.960083f, 2173.00659f), Quaternion.identity);
+            //Player and Machine Instantiate
             _ui.LoadingComplete();
+
+            //Spawn Points Management
+            if(PhotonNetwork.IsMasterClient)
+            {
+                SpawnMe(_spawnPoints[0].position);
+                _spawnPoints.RemoveAt(0);
+            }
+            else
+            {
+                _waitingForSpawn = true;
+                photonView.RPC("RPC_SpawnPoint", RpcTarget.MasterClient);
+            }
         }
+
+        private void SpawnMe(Vector3 spawnPoint)
+        {
+            PhotonNetwork.Instantiate("PlayerMultiplayer", spawnPoint, Quaternion.identity);
+            PhotonNetwork.Instantiate("MachineMultiplayer", spawnPoint, Quaternion.identity);
+        }
+
+        //RPC
+        [PunRPC]
+        void RPC_SpawnPoint()
+        {
+            photonView.RPC("RPC_ReceivePoint", RpcTarget.Others, _spawnPoints[0].position);
+            _spawnPoints.RemoveAt(0);
+        }
+        void RPC_ReceivePoint(Vector3 spawnPos)
+        {
+            if(_waitingForSpawn)
+            {
+                _waitingForSpawn = false;
+                SpawnMe(spawnPos);
+            }
+        }
+
+
     }
 }
