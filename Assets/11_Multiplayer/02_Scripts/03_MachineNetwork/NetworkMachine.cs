@@ -4,15 +4,15 @@ using Photon.Pun;
 using UnityEngine;
 namespace Deforestation.Network
 {
-    public class NetworkMachin : MonoBehaviourPun
+    public class NetworkMachine : MonoBehaviourPun
     {
         [Header("References")]
         [SerializeField] private MachineController _machineController;
         [SerializeField] private HealthSystem _machineHealth;
         [SerializeField] private WeaponController _machineWeapon;
         [SerializeField] private MachineMovement _machineMovement;
-        [SerializeField] private GameObject _machineCamera;
-        [SerializeField] private Transform _exitPos;
+        public GameObject _machineCamera;
+        public Transform _exitPos;
         private NetworkGameController _gameController;
 
         [System.Obsolete]

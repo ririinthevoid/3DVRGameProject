@@ -106,6 +106,10 @@ namespace Deforestation
             {
                 _playerCharacterController.gameObject.transform.position = _exitPosition.position;
                 StartCoroutine(MachineWindDown());
+
+                _machineController.enabled = false;
+                _machineMovement.enabled = false;
+                _weaponController.enabled = false;
             }
             else if (machine)
             {
@@ -117,6 +121,10 @@ namespace Deforestation
 
                 _machineController.StartDriving(true);
                 _uiGameController.HideInteraction();
+
+                _machineController.enabled = true;
+                _machineMovement.enabled = true;
+                _weaponController.enabled = true;
             }
         }
         #endregion

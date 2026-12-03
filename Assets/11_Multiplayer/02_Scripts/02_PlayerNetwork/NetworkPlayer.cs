@@ -38,6 +38,12 @@ namespace Deforestation.Network
                 _gameController.InitializePlayer(_health, _characterController, _inventory, _interaction, _playerFollow, _tpc);
                 _health.OnHealthChanged += HealthChanged;
                 _health.OnDeath += Death;
+
+                _health.enabled = true;
+                _inventory.enabled = true;
+                _interaction.enabled = true;
+                _tpc.enabled = true;
+                _characterController.enabled = true;
             }
             else
             {

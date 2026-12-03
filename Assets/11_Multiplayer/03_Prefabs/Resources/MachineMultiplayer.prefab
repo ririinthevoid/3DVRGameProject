@@ -1941,7 +1941,7 @@ PrefabInstance:
       addedObject: {fileID: 6961374611808693887}
     - targetCorrespondingSourceObject: {fileID: -7340241638603733543, guid: 19704b03f0853744baa0270b112feb09, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8131722676851530505}
+      addedObject: {fileID: 5149371150669373328}
     - targetCorrespondingSourceObject: {fileID: 6093176152541268174, guid: 19704b03f0853744baa0270b112feb09, type: 3}
       insertIndex: 1
       addedObject: {fileID: 18658734645885885}
@@ -2285,7 +2285,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5713960121113639735}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e443acfda2cff44799338a6bc4e1fe6, type: 3}
   m_Name: 
@@ -2300,7 +2300,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5713960121113639735}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9cfce3c2e3c904f4ba6399d376aa8125, type: 3}
   m_Name: 
@@ -2388,6 +2388,7 @@ MonoBehaviour:
   _machineWeapon: {fileID: 238451421295910244}
   _machineMovement: {fileID: 8098054480123136196}
   _machineCamera: {fileID: 5287918939197058688}
+  _exitPos: {fileID: 0}
 --- !u!114 &8708026143627531959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2488,7 +2489,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0015033439, y: 0.005636071, z: 0.004227778}
   m_Center: {x: 0.002865524, y: 0.000024788478, z: 0.005421394}
---- !u!114 &8131722676851530505
+--- !u!114 &5149371150669373328
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2497,11 +2498,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6462455164867085247}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e3c43c734dd77c4190b3cb2fed95c11, type: 3}
+  m_Script: {fileID: 11500000, guid: 39fd1c5068a923e44ae7ed1c435de542, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Interaction.MachineInteraction
-  _type: 2
-  _target: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.NetworkInteractions
+  _type: 0
+  _target: {fileID: 4902098754788237709}
   _interactableInfo:
     Action: Drive
     Type: Machine
@@ -2657,6 +2658,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8237454064866116438, guid: c36865a7da8627b42a5d8dae1b1a98bb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8237454064866116438, guid: c36865a7da8627b42a5d8dae1b1a98bb, type: 3}
       propertyPath: _smokeLeft
       value: 
       objectReference: {fileID: 4522041682717402600}
@@ -2691,7 +2696,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 8151082797024861746}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eec41ab6d8e5e65469a278eeeea64b32, type: 3}
   m_Name: 
