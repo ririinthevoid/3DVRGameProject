@@ -24,12 +24,22 @@ namespace Deforestation.Network
 
 		public void InitializeMachine(MachineController machine, GameObject machineFollow, HealthSystem machineHealth, WeaponController machineWeapon, MachineMovement machineMovement, Transform exitPos)
 		{
-			_machineController = machine;
+			if(_machineController != null)
+			{
+                _machineHealth.OnHealthChanged -= _uiGameController.UpdateMachineHealth;
+            }
+
+            _machineController = machine;
             _machineCamera = machineFollow;
 			_machineHealth = machineHealth;
 			_weaponController = machineWeapon;
             _machineMovement = machineMovement;
 			_exitPosition = exitPos;
+
+            _machineHealth.OnHealthChanged += _uiGameController.UpdateMachineHealth;
+			_machineHealth.OnDamaged(1);
+			_machineHealth.OnHealed(1);
+
         }
-	}
+    }
 }

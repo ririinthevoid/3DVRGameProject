@@ -41,6 +41,13 @@ namespace Deforestation
 			CurrentHealth = Mathf.Min(CurrentHealth, maxHealth);
 			OnHealthChanged?.Invoke(CurrentHealth);
 		}
+
+		public void SetHealth(float health)
+		{
+            CurrentHealth = health;
+            CurrentHealth = Mathf.Min(CurrentHealth, maxHealth);
+            OnHealthChanged?.Invoke(CurrentHealth);
+        }
 		#endregion
 
 		#region Private Methods

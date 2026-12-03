@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.NetworkController
   _ui: {fileID: 378500977}
+  _spawnPoints: []
 --- !u!4 &257256280
 Transform:
   m_ObjectHideFlags: 0

@@ -2388,7 +2388,7 @@ MonoBehaviour:
   _machineWeapon: {fileID: 238451421295910244}
   _machineMovement: {fileID: 8098054480123136196}
   _machineCamera: {fileID: 5287918939197058688}
-  _exitPos: {fileID: 0}
+  _exitPos: {fileID: 3229982656666894766}
 --- !u!114 &8708026143627531959
 MonoBehaviour:
   m_ObjectHideFlags: 0

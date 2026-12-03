@@ -57,21 +57,7 @@ namespace Deforestation.Machine.Weapon
                 {
                     _currentAmmo--;
                     OnWeaponShot?.Invoke(_currentAmmo);
-                    transform.LookAt(hit.point);
-                    if (_shootSide == 0)
-                    {
-                        _smokeLeft.SetActive(true);
-                        _smokeRight.SetActive(false);
-                        _shootSide = 1;
-                        Instantiate(_bulletPrefab,_spawnPoinLeft.position,_spawnPoinLeft.rotation);
-                    }
-                    else if (_shootSide == 1)
-                    {
-                        _smokeLeft.SetActive(false);
-                        _smokeRight.SetActive(true);
-                        _shootSide = 0;
-                        Instantiate(_bulletPrefab,_spawnPoinRight.position,_spawnPoinRight.rotation);
-                    }
+                    Shoot(hit.point);
                 }
             }
 
@@ -90,9 +76,29 @@ namespace Deforestation.Machine.Weapon
                 _reloadSpeed = reloadSpeed;
             }
         }
+
         public void MaxAmmoUpgraded(int maxAmmo)
         {
             _maxAmmo = maxAmmo;
+        }
+
+        public void Shoot(Vector3 lookAtPoint)
+        {
+            transform.LookAt(lookAtPoint);
+            if (_shootSide == 0)
+            {
+                _smokeLeft.SetActive(true);
+                _smokeRight.SetActive(false);
+                _shootSide = 1;
+                Instantiate(_bulletPrefab, _spawnPoinLeft.position, _spawnPoinLeft.rotation);
+            }
+            else if (_shootSide == 1)
+            {
+                _smokeLeft.SetActive(false);
+                _smokeRight.SetActive(true);
+                _shootSide = 0;
+                Instantiate(_bulletPrefab, _spawnPoinRight.position, _spawnPoinRight.rotation);
+            }
         }
         #endregion
 
