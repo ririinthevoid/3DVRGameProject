@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &212196293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4018742034473176508, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+  m_PrefabInstance: {fileID: 3891391338398550494}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &257256278
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +160,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.NetworkController
   _ui: {fileID: 378500977}
+  _uiGame: {fileID: 3891391338398550495}
+  _explosionPrefab: {fileID: 1007127540951276732, guid: 3ace37360f306cb4aac03640550fa9ef, type: 3}
   _spawnPoints: []
 --- !u!4 &257256280
 Transform:
@@ -176,6 +189,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 028e1fcbcbad09847978b1f32ce4c969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Deforestation.Network.UINetwork
+--- !u!1 &405131026 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7950152336837687361, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+  m_PrefabInstance: {fileID: 3891391338398550494}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1927259074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256,6 +274,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 405933fec2a70a74589a63920c3831a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Deforestation.TerrainManager
+--- !u!114 &2099761284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 100360764396953890, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+  m_PrefabInstance: {fileID: 3891391338398550494}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &714969995275973730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -340,6 +369,18 @@ PrefabInstance:
     - target: {fileID: 26688209529632994, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 100360764396953890, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 378500977}
+    - target: {fileID: 100360764396953890, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ExitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 100360764396953890, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Deforestation.Network.UINetwork, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 1139000979111749746, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
       propertyPath: m_AnchorMax.y
@@ -705,6 +746,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD Canvas Multiplayer
       objectReference: {fileID: 0}
+    - target: {fileID: 6000707132938564902, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: _diePanel
+      value: 
+      objectReference: {fileID: 405131026}
+    - target: {fileID: 6000707132938564902, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: _exitButton
+      value: 
+      objectReference: {fileID: 2099761284}
+    - target: {fileID: 6000707132938564902, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+      propertyPath: _retryButtno
+      value: 
+      objectReference: {fileID: 212196293}
     - target: {fileID: 6012981146091992942, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -862,8 +915,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2052927663161315398, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 94f927e8ed0d1114fbbe6d065b1d4da4, type: 3}
