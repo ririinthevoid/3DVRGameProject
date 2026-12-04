@@ -1,4 +1,3 @@
-using Deforestation.Machine;
 using Deforestation.UI;
 using Photon.Pun;
 using Photon.Realtime;

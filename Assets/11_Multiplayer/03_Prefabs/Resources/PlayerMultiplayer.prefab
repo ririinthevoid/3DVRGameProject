@@ -51,7 +51,6 @@ GameObject:
   - component: {fileID: 7891197454026449419}
   - component: {fileID: 4161237639424962211}
   - component: {fileID: 1138630614333089674}
-  - component: {fileID: 120184194885113711}
   m_Layer: 0
   m_Name: PlayerMultiplayer
   m_TagString: Untagged
@@ -70,7 +69,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2882.76, y: 285.65155, z: 1772.1909}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5759248880061337879}
   - {fileID: 2611592014187542971}
@@ -97,6 +96,7 @@ MonoBehaviour:
   _playerInput: {fileID: 1138630614333089674}
   _3dAvatar: {fileID: 3419900853792105217}
   _playerFollow: {fileID: 5759248880061337879}
+  _camera: {fileID: 0}
 --- !u!114 &8931072759629761986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   GroundLayers:
     serializedVersion: 2
     m_Bits: 9
-  CinemachineCameraTarget: {fileID: 0}
+  CinemachineCameraTarget: {fileID: 1563515630715654349}
   TopClamp: 70
   BottomClamp: -30
   CameraAngleOverride: 0
@@ -279,13 +279,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
+  m_Height: 1.8
+  m_Radius: 0.28
   m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_StepOffset: 0.25
+  m_SkinWidth: 0.02
+  m_MinMoveDistance: 0
+  m_Center: {x: 0, y: 0.93, z: 0}
 --- !u!114 &1138630614333089674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,29 +316,6 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!136 &120184194885113711
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4951548254853771622}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.17
-  m_Height: 1.7990723
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.8612976, z: 0}
 --- !u!1001 &2572826855947656784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -423,7 +400,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 9da1cc0fa5479e74c9930a343db97117, type: 2}
-  m_CullingMode: 0
+  m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0

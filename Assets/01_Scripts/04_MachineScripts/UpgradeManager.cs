@@ -1,4 +1,3 @@
-using Deforestation.Inventory;
 using Deforestation.Network;
 using System;
 using UnityEngine;
@@ -48,28 +47,26 @@ namespace Deforestation.Machine.Weapon
 		{
 			var Dictionary = NetworkGameController.Instance.PlayerInventory.InventoryCount;
 			if (Dictionary != null & !dictionary)
-				Debug.Log("Dictionary Assigned");
+			{
+                Debug.Log("Dictionary Assigned");
+				dictionary = true;
+            }
 
             _tin = Dictionary.TryGetValue(Inventory.RecolectableType.Tin, out int tin) ? tin : 0;
             _copper = Dictionary.TryGetValue(Inventory.RecolectableType.Copper, out int copper) ? copper : 0;
             _iron = Dictionary.TryGetValue(Inventory.RecolectableType.Iron, out int iron) ? iron : 0;
 
             _reloadSpeedUpgrades = _iron / 10;
-			if(_reloadSpeedUpgrades > 0 && _reloadSpeedUpgrades < 10)
-            {
-				ReloadSpeedUpgrade();
-			}
+            if (_reloadSpeedUpgrades > 0 && _reloadSpeedUpgrades < 10)
+                ReloadSpeedUpgrade();
 
             _maxAmmoUpgrades = _tin / 5;
-			if(_maxAmmoUpgrades > 0 && _maxAmmoUpgrades < 20)
-			{
+            if (_maxAmmoUpgrades > 0 && _maxAmmoUpgrades < 20)
                 MaxAmmoUpgrade();
-			}
 
             _healthRegenUpgrades = _copper / 10;
-			_newHealthRegen = _baseHealthRegen * _healthRegenUpgrades;
-			Debug.Log("Health Regen: " + _newHealthRegen);
-			OnHealthRegenUpgraded?.Invoke(_newHealthRegen);
+            if (_healthRegenUpgrades > 0)
+                HealthRegenUpgrade();
         }
         #endregion
 
@@ -87,6 +84,13 @@ namespace Deforestation.Machine.Weapon
 			Debug.Log("new Reload Speed: " + _newReloadSpeed);
             OnReloadSpeedUpgraded?.Invoke(_newReloadSpeed);
 		}
+
+		private void HealthRegenUpgrade()
+        {
+            _newHealthRegen = _baseHealthRegen * _healthRegenUpgrades;
+            Debug.Log("Health Regen: " + _newHealthRegen);
+            OnHealthRegenUpgraded?.Invoke(_newHealthRegen);
+        }
 		#endregion
 	}
 }

@@ -56,7 +56,7 @@ namespace Deforestation
         #endregion
 
         #region Unity Callbacks
-        private void Start()
+        public virtual void Start()
         {
             _playerHealth.OnHealthChanged += _uiGameController.UpdatePlayerHealth;
             _machineHealth.OnHealthChanged += _uiGameController.UpdateMachineHealth;
@@ -93,6 +93,26 @@ namespace Deforestation
         #endregion
 
         #region Public Methods
+        public void Suscriptions()
+        {
+            _playerHealth.OnHealthChanged += _uiGameController.UpdatePlayerHealth;
+            _machineHealth.OnHealthChanged += _uiGameController.UpdateMachineHealth;
+
+            _weaponController.OnAmmoReloaded += _uiGameController.AmmoReloaded;
+            _weaponController.OnWeaponShot += _uiGameController.AmmoReloaded;
+
+            _upgradeManager.OnMaxAmmoUpgraded += _weaponController.MaxAmmoUpgraded;
+            _upgradeManager.OnMaxAmmoUpgraded += _uiGameController.MaxAmmoUpgraded;
+            _upgradeManager.OnHealthRegenUpgraded += _machineController.HealthRegenUpdated;
+
+            _upgradeManager.OnReloadSpeedUpgraded += _weaponController.ReloadSpeedUpgraded;
+
+            _water.PlayerDrown += PlayerDrowned;
+
+            _machineHealth.OnDeath += _uiGameController.GameOver;
+            _playerHealth.OnDeath += _uiGameController.GameOver;
+        }
+
         public void PlayerTeleport(Vector3 target)
         {
             _playerCharacterController.enabled = false;

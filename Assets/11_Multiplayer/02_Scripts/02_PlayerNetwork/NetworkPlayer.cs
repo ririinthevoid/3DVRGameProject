@@ -1,9 +1,8 @@
 using Deforestation.Interaction;
 using Deforestation.Inventory;
-using Deforestation.UI;
 using Photon.Pun;
 using StarterAssets;
-using Unity.VisualScripting;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Deforestation.Network
@@ -20,6 +19,8 @@ namespace Deforestation.Network
         [SerializeField] private PlayerInput _playerInput;
         [SerializeField] private GameObject _3dAvatar;
         [SerializeField] private Transform _playerFollow;
+        [SerializeField] private CinemachineCamera _camera;
+        private bool _cameraOn = false;
         private Animator _anim;
 
         //Unity Callbacks
@@ -32,6 +33,8 @@ namespace Deforestation.Network
         [System.Obsolete]
         private void Start()
         {
+            _cameraOn = false;
+
             _gameController = FindObjectOfType<NetworkGameController>(true);
             if(photonView.IsMine)
             {
@@ -44,6 +47,8 @@ namespace Deforestation.Network
                 _interaction.enabled = true;
                 _tpc.enabled = true;
                 _characterController.enabled = true;
+
+                
             }
             else
             {
@@ -53,6 +58,15 @@ namespace Deforestation.Network
 
         private void Update()
         {
+            if (_camera == null)
+                _camera = FindAnyObjectByType<CinemachineCamera>();
+
+            if (!_cameraOn && _camera != null)
+            {
+                _camera.Target.TrackingTarget = _playerFollow;
+                _cameraOn = true;
+            }
+
             if (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)
             {
                 _anim.SetBool("Run", true);

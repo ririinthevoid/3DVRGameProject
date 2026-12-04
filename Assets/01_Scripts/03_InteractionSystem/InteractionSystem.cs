@@ -28,6 +28,9 @@ namespace Deforestation.Interaction
         [System.Obsolete]
         private void Update()
 		{
+            if (_uiController == null)
+                _uiController = FindAnyObjectByType<UIGameController>();
+
             _player.enabled = !GameController.Instance.UIGameController.IsPaused;
 
             if (!GameController.Instance.UIGameController.IsPaused)

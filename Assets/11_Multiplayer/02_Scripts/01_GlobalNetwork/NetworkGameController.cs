@@ -9,7 +9,27 @@ namespace Deforestation.Network
 {
 	public class NetworkGameController : GameController
 	{
-		public void InitializePlayer(HealthSystem health, CharacterController player, PlayerInventory inventory, InteractionSystem interaction, Transform playerFollow, ThirdPersonController tpc)
+		private bool _started;
+		private bool _player;
+		private bool _machine;
+		private bool _events;
+
+        public override void Start()
+        {
+			_events = false;
+			_started = true;
+        }
+
+        private void Update()
+        {
+            if(_started &&  _player && _machine && !_events)
+			{
+                Suscriptions();
+                _events = false;
+            }
+        }
+
+        public void InitializePlayer(HealthSystem health, CharacterController player, PlayerInventory inventory, InteractionSystem interaction, Transform playerFollow, ThirdPersonController tpc)
 		{
 			_playerHealth = health;
 			_playerCharacterController = player;
@@ -18,8 +38,7 @@ namespace Deforestation.Network
 			_playerFollow = playerFollow;
 			_thirdPersonController = tpc;
 
-			_interactionSystem._uiController = _uiGameController;
-
+			_player = true;
         }
 
 		public void InitializeMachine(MachineController machine, GameObject machineFollow, HealthSystem machineHealth, WeaponController machineWeapon, MachineMovement machineMovement, Transform exitPos)
@@ -40,6 +59,7 @@ namespace Deforestation.Network
 			_machineHealth.OnDamaged(1);
 			_machineHealth.OnHealed(1);
 
+			_machine = true;
         }
     }
 }

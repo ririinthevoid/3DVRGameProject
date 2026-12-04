@@ -1549,7 +1549,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2545139012415417287, guid: 3d7ebc8139ba520479193b031831f4b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 63.27
+      value: 121.9
       objectReference: {fileID: 0}
     - target: {fileID: 2545139012415417287, guid: 3d7ebc8139ba520479193b031831f4b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1721,6 +1721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameController
       objectReference: {fileID: 0}
+    - target: {fileID: 6709814692396908384, guid: 23088cba61bffa246b45e19f59bab172, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 64.63275
+      objectReference: {fileID: 0}
     - target: {fileID: 7754699669952758849, guid: 23088cba61bffa246b45e19f59bab172, type: 3}
       propertyPath: _water
       value: 
@@ -1777,6 +1781,10 @@ PrefabInstance:
       propertyPath: _playerCharacterController
       value: 
       objectReference: {fileID: 4416926082319998564}
+    - target: {fileID: 8172635509152799336, guid: 23088cba61bffa246b45e19f59bab172, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 64.63275
+      objectReference: {fileID: 0}
     - target: {fileID: 8374592825210651306, guid: 23088cba61bffa246b45e19f59bab172, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
